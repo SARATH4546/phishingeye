@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400">
+  <title>CryptoPhishEye</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="cpe-popup">
+    <!-- Header -->
+    <header class="cpe-header">
+      <div class="cpe-logo">
+        <span class="cpe-logo-icon">🛡️</span>
+        <div>
+          <h1 class="cpe-title">CryptoPhishEye</h1>
+          <p class="cpe-subtitle">Visual Phishing Detection</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Card -->
+    <div id="cpe-status-card" class="cpe-card cpe-card--loading">
+      <div class="cpe-status-indicator">
+        <div id="cpe-score-ring" class="cpe-score-ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="cpe-ring-bg" cx="50" cy="50" r="42"/>
+            <circle id="cpe-ring-progress" class="cpe-ring-progress" cx="50" cy="50" r="42"
+                    stroke-dasharray="264" stroke-dashoffset="264"/>
+          </svg>
+          <div class="cpe-score-text">
+            <span id="cpe-score-value" class="cpe-score-value">--</span>
+            <span class="cpe-score-label">Risk</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="cpe-verdict-badge" class="cpe-verdict-badge">
+        <span id="cpe-verdict-icon">⏳</span>
+        <span id="cpe-verdict-text">Analyzing...</span>
+      </div>
+
+      <p id="cpe-explanation" class="cpe-explanation">Scanning current page for phishing indicators...</p>
+    </div>
+
+    <!-- Details -->
+    <div id="cpe-details" class="cpe-details" style="display:none;">
+      <div class="cpe-detail-row">
+        <span class="cpe-detail-label">Domain</span>
+        <span id="cpe-domain" class="cpe-detail-value">—</span>
+      </div>
+      <div class="cpe-detail-row">
+        <span class="cpe-detail-label">Matched Brand</span>
+        <span id="cpe-matched-brand" class="cpe-detail-value">—</span>
+      </div>
+      <div class="cpe-detail-row">
+        <span class="cpe-detail-label">Visual Similarity</span>
+        <span id="cpe-visual-sim" class="cpe-detail-value">—</span>
+      </div>
+
+      <div class="cpe-scores-grid">
+        <div class="cpe-mini-score">
+          <span class="cpe-mini-label">URL</span>
+          <span id="cpe-url-score" class="cpe-mini-value">—</span>
+        </div>
+        <div class="cpe-mini-score">
+          <span class="cpe-mini-label">DOM</span>
+          <span id="cpe-dom-score" class="cpe-mini-value">—</span>
+        </div>
+        <div class="cpe-mini-score">
+          <span class="cpe-mini-label">Visual</span>
+          <span id="cpe-ml-score" class="cpe-mini-value">—</span>
+        </div>
+      </div>
+
+      <div class="cpe-detail-row cpe-detail-row--minor">
+        <span class="cpe-detail-label">Latency</span>
+        <span id="cpe-latency" class="cpe-detail-value">—</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="cpe-actions">
+      <button id="cpe-rescan-btn" class="cpe-btn cpe-btn--primary">
+        <span>🔄</span> Re-scan Page
+      </button>
+      <button id="cpe-settings-btn" class="cpe-btn cpe-btn--secondary">
+        <span>⚙️</span> Settings
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cpe-footer">
+      <span>CryptoPhishEye v0.1.0</span>
+      <span>·</span>
+      <span>Mā kadāpi tyaja</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

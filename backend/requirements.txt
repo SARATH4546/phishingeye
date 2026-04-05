@@ -1,0 +1,20 @@
+# CryptoPhishEye Backend — Python 3.14 compatible
+# Core
+fastapi
+uvicorn[standard]
+pydantic
+
+# ML — unpinned to get Python 3.14 compatible versions
+torch
+torchvision
+faiss-cpu
+Pillow
+
+# Database & Cache
+redis[hiredis]
+asyncpg
+sqlalchemy[asyncio]
+
+# HTTP & Utilities
+httpx
+python-multipart

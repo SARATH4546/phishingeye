@@ -1,0 +1,43 @@
+# CryptoPhishEye
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual env
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ML Models & Data (large files)
+models/*.pt
+models/*.faiss
+models/*.mapping.json
+data/brand_screenshots/
+data/phishing_screenshots/
+
+# Demo payloads (contain base64 screenshots)
+demo/
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & test output
+*.log
+test_results.txt

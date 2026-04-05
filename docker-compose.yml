@@ -1,0 +1,74 @@
+# CryptoPhishEye — Docker Compose Stack
+# Services: FastAPI backend, Redis 7, PostgreSQL 15
+# Run: docker-compose up --build
+
+services:
+  # ── FastAPI Backend ──────────────────────
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cpe-api
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgresql://cpe_user:cpe_secret@postgres:5432/cryptophisheye
+      - MODEL_CHECKPOINT_PATH=/app/models/resnet50_phishing.pt
+      - FAISS_INDEX_PATH=/app/models/brand_index.faiss
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./models:/app/models:ro        # Mount model files
+      - ./data:/app/data:ro             # Mount training data
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s   # Model loading can take time
+
+  # ── Redis 7 Cache ───────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: cpe-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --save 60 1 --loglevel warning
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ── PostgreSQL 15 ───────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: cpe-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: cryptophisheye
+      POSTGRES_USER: cpe_user
+      POSTGRES_PASSWORD: cpe_secret
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cpe_user -d cryptophisheye"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  redis_data:
+  postgres_data:
